@@ -1,0 +1,35 @@
+{
+  "name": "한국어 — 200 mots essentiels",
+  "short_name": "한국어",
+  "description": "Apprenez les 200 mots coréens les plus utilisés au quotidien",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#ff6b6b",
+  "orientation": "portrait-primary",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "lifestyle"],
+  "shortcuts": [
+    {
+      "name": "Mode Quiz",
+      "short_name": "Quiz",
+      "description": "Testez vos connaissances",
+      "url": "/?quiz=1",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

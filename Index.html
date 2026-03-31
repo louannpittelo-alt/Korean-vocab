@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>한국어 — 200 mots essentiels</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff6b6b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="한국어">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+
+<!-- SEO -->
+<meta name="description" content="Apprenez les 200 mots coréens les plus utilisés au quotidien, avec prononciation, exemples et astuces mnémotechniques.">
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --card: #1a1a26;
+    --border: #2a2a3e;
+    --accent: #ff6b6b;
+    --accent2: #ffd93d;
+    --accent3: #6bcb77;
+    --accent4: #4d96ff;
+    --accent5: #c77dff;
+    --text: #f0f0f8;
+    --muted: #7a7a9a;
+    --tag: #252535;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    background: radial-gradient(ellipse at 50% -20%, #ff6b6b18 0%, transparent 70%);
+  }
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    letter-spacing: -1px;
+    color: var(--text);
+  }
+  header h1 span {
+    color: var(--accent);
+    font-style: italic;
+  }
+  header p {
+    margin-top: 0.6rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .counter {
+    display: inline-flex;
+    gap: 2rem;
+    margin-top: 1.5rem;
+    padding: 0.8rem 2rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+  }
+  .counter span { font-size: 0.75rem; color: var(--muted); }
+  .counter strong { display: block; font-size: 1.4rem; color: var(--accent2); }
+
+  /* SEARCH & FILTERS */
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    align-items: center;
+    backdrop-filter: blur(10px);
+  }
+  .search-wrap {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+  }
+  .search-wrap input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.6rem 1rem 0.6rem 2.5rem;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-wrap::before {
+    content: "🔍";
+    position: absolute;
+    left: 0.7rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .filter-btn {
+    padding: 0.4rem 1rem;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+  .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .view-toggle { display: flex; gap: 0.3rem; margin-left: auto; }
+  .view-btn {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 1rem;
+    transition: all 0.2s;
+  }
+  .view-btn.active { background: var(--accent4); border-color: var(--accent4); color: #fff; }
+
+  /* MAIN GRID */
+  main { padding: 2rem; max-width: 1400px; margin: 0 auto; }
+  .category-section { margin-bottom: 3rem; }
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .category-icon { font-size: 1.5rem; }
+  .category-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--text);
+  }
+  .category-count {
+    margin-left: auto;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* CARDS */
+  .words-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+  .words-grid.list-view { grid-template-columns: 1fr; }
+  .word-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .word-card:hover { border-color: #3a3a5e; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+  .word-card:hover::before { opacity: 1; }
+  .word-card.learned { border-color: var(--accent3); }
+  .word-card.learned::before { background: var(--accent3); opacity: 1; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 0.8rem;
+  }
+  .korean { font-size: 1.8rem; font-family: 'Noto Sans KR', sans-serif; font-weight: 700; line-height: 1; }
+  .romanization { font-size: 0.75rem; color: var(--accent2); letter-spacing: 1px; margin-top: 0.3rem; }
+  .french { font-size: 1rem; color: var(--text); margin-bottom: 0.6rem; }
+  .pos-tag {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+    background: var(--tag);
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .example {
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+  }
+  .example .ko { font-family: 'Noto Sans KR', sans-serif; color: var(--accent4); margin-bottom: 0.2rem; }
+  .example .fr { color: var(--muted); font-style: italic; }
+
+  .mnemonic {
+    margin-top: 0.8rem;
+    padding: 0.6rem 0.8rem;
+    background: rgba(255,217,61,0.08);
+    border-left: 2px solid var(--accent2);
+    border-radius: 0 4px 4px 0;
+    font-size: 0.78rem;
+    color: #e0c84a;
+    display: none;
+  }
+  .word-card.expanded .mnemonic { display: block; }
+  .word-card.expanded { border-color: var(--accent5); }
+
+  .card-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--border);
+  }
+  .btn-learn, .btn-expand {
+    padding: 0.3rem 0.8rem;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+  }
+  .btn-learn { background: transparent; color: var(--accent3); border-color: var(--accent3); }
+  .btn-learn:hover, .word-card.learned .btn-learn { background: var(--accent3); color: #000; }
+  .btn-expand { background: transparent; color: var(--accent2); border-color: rgba(255,217,61,0.3); }
+  .btn-expand:hover { background: rgba(255,217,61,0.1); }
+
+  /* LIST VIEW */
+  .words-grid.list-view .word-card { display: grid; grid-template-columns: 120px 1fr 1fr auto; align-items: center; gap: 1rem; padding: 0.8rem 1.2rem; }
+  .words-grid.list-view .card-top { flex-direction: column; margin-bottom: 0; }
+  .words-grid.list-view .korean { font-size: 1.3rem; }
+  .words-grid.list-view .example, .words-grid.list-view .mnemonic, .words-grid.list-view .card-actions { display: none; }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrap {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 0.8rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 200;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent3), var(--accent4));
+    border-radius: 2px;
+    transition: width 0.4s;
+    width: 0%;
+  }
+  .progress-text { font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+
+  /* CATEGORY COLORS */
+  [data-cat="salutations"] .word-card::before { background: var(--accent); }
+  [data-cat="chiffres"] .word-card::before { background: var(--accent2); }
+  [data-cat="nourriture"] .word-card::before { background: var(--accent3); }
+  [data-cat="directions"] .word-card::before { background: var(--accent4); }
+  [data-cat="famille"] .word-card::before { background: var(--accent5); }
+  [data-cat="temps"] .word-card::before { background: #ff9f43; }
+  [data-cat="couleurs"] .word-card::before { background: #ee5a24; }
+  [data-cat="corps"] .word-card::before { background: #fd79a8; }
+  [data-cat="verbes"] .word-card::before { background: #00b894; }
+  [data-cat="adjectifs"] .word-card::before { background: #fdcb6e; }
+  [data-cat="transports"] .word-card::before { background: #74b9ff; }
+  [data-cat="shopping"] .word-card::before { background: #a29bfe; }
+  [data-cat="émotions"] .word-card::before { background: #fd79a8; }
+  [data-cat="nature"] .word-card::before { background: #55efc4; }
+  [data-cat="questions"] .word-card::before { background: #fab1a0; }
+
+  .hidden { display: none !important; }
+  .no-results { text-align: center; padding: 4rem; color: var(--muted); font-size: 1.5rem; }
+
+  /* FLIP CARD MODE */
+  .quiz-mode-btn {
+    padding: 0.4rem 1rem;
+    border-radius: 3px;
+    border: 1px solid var(--accent5);
+    background: transparent;
+    color: var(--accent5);
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+  }
+  .quiz-mode-btn:hover { background: var(--accent5); color: #fff; }
+
+  @media(max-width: 600px) {
+    .controls { padding: 0.8rem 1rem; }
+    main { padding: 1rem; }
+    .words-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>한국어 <span>Essentiel</span></h1>
+  <p>200 mots les plus utilisés au quotidien</p>
+  <div class="counter">
+    <div><strong id="total-count">200</strong><span>mots</span></div>
+    <div><strong id="learned-count">0</strong><span>appris</span></div>
+    <div><strong id="cat-count">15</strong><span>catégories</span></div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="search-wrap">
+    <input type="text" id="search" placeholder="Chercher en français, coréen ou romanisation...">
+  </div>
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-filter="all">Tous</button>
+  </div>
+  <div class="view-toggle">
+    <button class="view-btn active" id="grid-btn" title="Grille">⊞</button>
+    <button class="view-btn" id="list-btn" title="Liste">≡</button>
+  </div>
+  <button class="quiz-mode-btn" id="quiz-btn">★ Mode Quiz</button>
+</div>
+
+<main id="main-content"></main>
+
+<div class="progress-bar-wrap">
+  <span class="progress-text">Progression</span>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  <span class="progress-text" id="progress-label">0 / 200</span>
+</div>
+
+<script>
+const CATEGORIES = [
+  {
+    id: "salutations",
+    name: "Salutations & Politesse",
+    icon: "🙏",
+    words: [
+      { ko: "안녕하세요", rom: "annyeonghaseyo", fr: "Bonjour / Bonsoir (formel)", pos: "expr.", ex_ko: "안녕하세요, 처음 뵙겠습니다.", ex_fr: "Bonjour, je suis ravi de vous rencontrer.", mn: "Imagine quelqu'un qui dit 'Annie Young Ah seh yo!' en te faisant une révérence." },
+      { ko: "안녕", rom: "annyeong", fr: "Salut (informel)", pos: "expr.", ex_ko: "안녕! 잘 지냈어?", ex_fr: "Salut ! Tu vas bien ?", mn: "'Annyeong' → pense à 'Ah nyet!' comme si tu disais 'Ah non!' en voyant un ami." },
+      { ko: "감사합니다", rom: "gamsahamnida", fr: "Merci (formel)", pos: "expr.", ex_ko: "도와주셔서 감사합니다.", ex_fr: "Merci de m'avoir aidé.", mn: "'Gam-sa' ressemble à 'Gamma sa' — imagine un professeur gamma qui te remercie." },
+      { ko: "고마워", rom: "gomawo", fr: "Merci (informel)", pos: "expr.", ex_ko: "선물 고마워!", ex_fr: "Merci pour le cadeau !", mn: "'Gomawo' → 'Go my way' — quelqu'un te dit merci d'avoir suivi sa voie." },
+      { ko: "미안합니다", rom: "mianhamnida", fr: "Je suis désolé (formel)", pos: "expr.", ex_ko: "늦어서 미안합니다.", ex_fr: "Je suis désolé d'être en retard.", mn: "'Mian' → 'Mean' — tu as été méchant (mean) et tu t'excuses." },
+      { ko: "괜찮아요", rom: "gwaenchanayo", fr: "Ça va / Ce n'est pas grave", pos: "expr.", ex_ko: "괜찮아요, 문제 없어요.", ex_fr: "Ça va, pas de problème.", mn: "'Gwenchana' → 'When China' — quand la Chine dit que ça va, ça va !" },
+      { ko: "네", rom: "ne", fr: "Oui", pos: "adv.", ex_ko: "네, 알겠습니다.", ex_fr: "Oui, je comprends.", mn: "Simple : 'ne' comme le 'ne' français mais ça veut dire OUI." },
+      { ko: "아니요", rom: "aniyo", fr: "Non (formel)", pos: "adv.", ex_ko: "아니요, 저는 학생이 아닙니다.", ex_fr: "Non, je ne suis pas étudiant.", mn: "'Aniyo' → 'Ah ni yo!' — comme si tu refusais avec emphase." },
+      { ko: "안녕히 가세요", rom: "annyeonghi gaseyo", fr: "Au revoir (à celui qui part)", pos: "expr.", ex_ko: "내일 봐요. 안녕히 가세요!", ex_fr: "À demain. Au revoir !", mn: "'Gaseyo' vient de 'ga' = aller. Tu souhaites bon voyage à celui qui s'en va." },
+      { ko: "반갑습니다", rom: "bangapseumnida", fr: "Enchanté", pos: "expr.", ex_ko: "반갑습니다, 저는 마리입니다.", ex_fr: "Enchanté, je suis Marie.", mn: "'Bangap' ressemble à 'bang up' — rencontre explosive et enthousiaste!" },
+      { ko: "실례합니다", rom: "sillyehamnida", fr: "Excusez-moi", pos: "expr.", ex_ko: "실례합니다, 화장실이 어디에 있어요?", ex_fr: "Excusez-moi, où sont les toilettes ?", mn: "'Sillye' → 'Silly' — excuse-moi pour mon comportement un peu silly (idiot)." },
+      { ko: "잠깐만요", rom: "jamkkanmanyo", fr: "Un moment, s'il vous plaît", pos: "expr.", ex_ko: "잠깐만요, 곧 올게요.", ex_fr: "Un moment, j'arrive tout de suite.", mn: null },
+      { ko: "어서오세요", rom: "eoseo oseyo", fr: "Bienvenue / Soyez les bienvenus", pos: "expr.", ex_ko: "어서오세요! 무엇을 도와드릴까요?", ex_fr: "Bienvenue ! Comment puis-je vous aider ?", mn: null },
+    ]
+  },
+  {
+    id: "chiffres",
+    name: "Chiffres & Quantités",
+    icon: "🔢",
+    words: [
+      { ko: "하나", rom: "hana", fr: "Un (système coréen)", pos: "num.", ex_ko: "사과 하나 주세요.", ex_fr: "Donnez-moi une pomme.", mn: "'Hana' → 'Hannah' a 1 an." },
+      { ko: "둘", rom: "dul", fr: "Deux", pos: "num.", ex_ko: "둘 다 주세요.", ex_fr: "Donnez-moi les deux.", mn: "'Dul' → comme 'duel' — 2 personnes se battent." },
+      { ko: "셋", rom: "set", fr: "Trois", pos: "num.", ex_ko: "셋까지 세겠습니다.", ex_fr: "Je vais compter jusqu'à trois.", mn: "'Set' → comme un 'set' de tennis, 3 balles." },
+      { ko: "넷", rom: "net", fr: "Quatre", pos: "num.", ex_ko: "넷이서 먹었어요.", ex_fr: "Nous avons mangé à quatre.", mn: "'Net' → internet a 4 lettres." },
+      { ko: "일", rom: "il", fr: "Un (sino-coréen)", pos: "num.", ex_ko: "일 층에 있어요.", ex_fr: "C'est au premier étage.", mn: "'Il' → 'IL' est numéro 1." },
+      { ko: "이", rom: "i", fr: "Deux (sino-coréen)", pos: "num.", ex_ko: "이 월에 태어났어요.", ex_fr: "Je suis né en février.", mn: "'I' → comme les deux yeux (eyes) dans ton visage." },
+      { ko: "삼", rom: "sam", fr: "Trois (sino-coréen)", pos: "num.", ex_ko: "삼 분만요.", ex_fr: "Juste 3 minutes.", mn: "'Sam' a 3 lettres, Sam est numéro 3 !" },
+      { ko: "백", rom: "baek", fr: "Cent", pos: "num.", ex_ko: "백 원이에요.", ex_fr: "C'est 100 wons.", mn: "'Baek' → 'Beck' le musicien a fait 100 albums (presque)." },
+      { ko: "천", rom: "cheon", fr: "Mille", pos: "num.", ex_ko: "천 명이 왔어요.", ex_fr: "Mille personnes sont venues.", mn: null },
+      { ko: "많이", rom: "mani", fr: "Beaucoup", pos: "adv.", ex_ko: "많이 드세요!", ex_fr: "Mangez beaucoup !", mn: "'Mani' → 'Many' en anglais = beaucoup. Presque identique !" },
+      { ko: "조금", rom: "jogeum", fr: "Un peu", pos: "adv.", ex_ko: "한국어를 조금 해요.", ex_fr: "Je parle un peu coréen.", mn: null },
+      { ko: "없어요", rom: "eopseoyo", fr: "Il n'y a pas / Je n'ai pas", pos: "v.", ex_ko: "돈이 없어요.", ex_fr: "Je n'ai pas d'argent.", mn: null },
+      { ko: "있어요", rom: "isseoyo", fr: "Il y a / J'ai", pos: "v.", ex_ko: "시간이 있어요?", ex_fr: "Avez-vous du temps ?", mn: null },
+    ]
+  },
+  {
+    id: "nourriture",
+    name: "Nourriture & Boissons",
+    icon: "🍜",
+    words: [
+      { ko: "밥", rom: "bap", fr: "Riz / Repas", pos: "n.", ex_ko: "밥 먹었어요?", ex_fr: "Avez-vous mangé ? (salutation commune)", mn: "'Bap' → riz, c'est la BASE (bap). En Corée, le riz = la vie." },
+      { ko: "김치", rom: "kimchi", fr: "Kimchi", pos: "n.", ex_ko: "김치 없으면 못 살아요.", ex_fr: "Je ne peux pas vivre sans kimchi.", mn: "Pas besoin de moyen : KIMCHI est déjà dans le dictionnaire français !" },
+      { ko: "물", rom: "mul", fr: "Eau", pos: "n.", ex_ko: "물 한 잔 주세요.", ex_fr: "Un verre d'eau, s'il vous plaît.", mn: "'Mul' → 'Mouille' — l'eau mouille !" },
+      { ko: "술", rom: "sul", fr: "Alcool / Boisson alcoolisée", pos: "n.", ex_ko: "술 마실래요?", ex_fr: "Voulez-vous boire de l'alcool ?", mn: "'Sul' → comme 'soul' — la boisson qui te donne de la soul." },
+      { ko: "고기", rom: "gogi", fr: "Viande", pos: "n.", ex_ko: "고기 구워 먹자.", ex_fr: "Faisons griller de la viande.", mn: "'Gogi' → 'Go-go' — la viande te donne de l'énergie pour y aller !" },
+      { ko: "생선", rom: "saengseon", fr: "Poisson", pos: "n.", ex_ko: "오늘은 생선을 먹었어요.", ex_fr: "Aujourd'hui j'ai mangé du poisson.", mn: null },
+      { ko: "채소", rom: "chaeso", fr: "Légumes", pos: "n.", ex_ko: "채소를 많이 먹어야 해요.", ex_fr: "Il faut manger beaucoup de légumes.", mn: null },
+      { ko: "과일", rom: "gwail", fr: "Fruit", pos: "n.", ex_ko: "과일이 신선해요.", ex_fr: "Les fruits sont frais.", mn: null },
+      { ko: "커피", rom: "keopi", fr: "Café", pos: "n.", ex_ko: "커피 한 잔 할래요?", ex_fr: "On prend un café ?", mn: "'Keopi' = Coffee → presque identique, juste prononcé à la coréenne !" },
+      { ko: "맛있어요", rom: "massisseoyo", fr: "C'est délicieux", pos: "adj.", ex_ko: "이 음식 정말 맛있어요!", ex_fr: "Ce plat est vraiment délicieux !", mn: "'Mas' → goût + 'isseo' → il y a. 'Il y a du goût' = c'est délicieux !" },
+      { ko: "맵다", rom: "maepda", fr: "C'est épicé / piquant", pos: "adj.", ex_ko: "이 김치는 너무 매워요.", ex_fr: "Ce kimchi est trop épicé.", mn: "'Maep' → 'Map' — la carte des épices !" },
+      { ko: "맥주", rom: "maekju", fr: "Bière", pos: "n.", ex_ko: "맥주 한 병 주세요.", ex_fr: "Une bouteille de bière, s'il vous plaît.", mn: "'Maekju' → 'Make chew' — la bière te fait mâcher l'air !" },
+      { ko: "식당", rom: "sikdang", fr: "Restaurant", pos: "n.", ex_ko: "근처에 좋은 식당이 있어요?", ex_fr: "Y a-t-il un bon restaurant près d'ici ?", mn: null },
+      { ko: "배고파요", rom: "baegopayo", fr: "J'ai faim", pos: "expr.", ex_ko: "배고파요, 빨리 먹고 싶어요.", ex_fr: "J'ai faim, je veux manger vite.", mn: "'Bae' = ventre, 'gopa' = avoir faim. Le ventre qui crie !" },
+    ]
+  },
+  {
+    id: "directions",
+    name: "Directions & Lieu",
+    icon: "🗺️",
+    words: [
+      { ko: "어디", rom: "eodi", fr: "Où", pos: "adv.", ex_ko: "화장실이 어디 있어요?", ex_fr: "Où sont les toilettes ?", mn: "'Eodi' → 'Où dis?' — tu demandes 'où dis-tu que c'est?'" },
+      { ko: "여기", rom: "yeogi", fr: "Ici", pos: "adv.", ex_ko: "여기 앉아도 돼요?", ex_fr: "Puis-je m'asseoir ici ?", mn: "'Yeogi' → 'Yoga' se fait ICI, dans cette salle." },
+      { ko: "거기", rom: "geogi", fr: "Là / Là-bas (proche)", pos: "adv.", ex_ko: "거기 있어요.", ex_fr: "C'est là.", mn: null },
+      { ko: "저기", rom: "jeogi", fr: "Là-bas (loin)", pos: "adv.", ex_ko: "저기 보여요?", ex_fr: "Vous voyez là-bas ?", mn: null },
+      { ko: "왼쪽", rom: "oenjjok", fr: "Gauche", pos: "n.", ex_ko: "왼쪽으로 가세요.", ex_fr: "Tournez à gauche.", mn: "'Oen' ressemble à 'Wayne' — Wayne Rooney joue à gauche !" },
+      { ko: "오른쪽", rom: "oreunjjok", fr: "Droite", pos: "n.", ex_ko: "오른쪽으로 도세요.", ex_fr: "Tournez à droite.", mn: "'Oreun' → 'All run' — tout le monde court à DROITE !" },
+      { ko: "앞", rom: "ap", fr: "Devant / Avant", pos: "n.", ex_ko: "학교 앞에 있어요.", ex_fr: "C'est devant l'école.", mn: "'Ap' → 'App' — l'appli est devant ton écran." },
+      { ko: "뒤", rom: "dwi", fr: "Derrière / Arrière", pos: "n.", ex_ko: "건물 뒤에 주차했어요.", ex_fr: "J'ai garé derrière le bâtiment.", mn: "'Dwi' → 'Diwi' comme 'derrière' tronqué." },
+      { ko: "위", rom: "wi", fr: "En haut / Sur", pos: "n.", ex_ko: "테이블 위에 있어요.", ex_fr: "C'est sur la table.", mn: "'Wi' → 'Wii' — la console Nintendo qui va en l'air quand tu joues !" },
+      { ko: "아래", rom: "arae", fr: "En bas / Sous", pos: "n.", ex_ko: "침대 아래에 있어요.", ex_fr: "C'est sous le lit.", mn: null },
+      { ko: "근처", rom: "geuncheo", fr: "Proche / À proximité", pos: "n.", ex_ko: "역 근처에 살아요.", ex_fr: "Je vis près de la gare.", mn: null },
+      { ko: "멀다", rom: "meolda", fr: "C'est loin", pos: "adj.", ex_ko: "학교가 멀어요.", ex_fr: "L'école est loin.", mn: null },
+      { ko: "지하철역", rom: "jihacheollyeok", fr: "Station de métro", pos: "n.", ex_ko: "지하철역이 어디에 있어요?", ex_fr: "Où est la station de métro ?", mn: "'Jiha' = sous-terrain, 'cheol' = fer, 'yeok' = gare. Métro = gare de fer souterrain !" },
+    ]
+  },
+  {
+    id: "famille",
+    name: "Famille & Personnes",
+    icon: "👨‍👩‍👧",
+    words: [
+      { ko: "저", rom: "jeo", fr: "Je / Moi (formel)", pos: "pron.", ex_ko: "저는 학생이에요.", ex_fr: "Je suis étudiant.", mn: "'Jeo' → pense à 'je' en français, presque pareil !" },
+      { ko: "나", rom: "na", fr: "Je / Moi (informel)", pos: "pron.", ex_ko: "나는 배가 고파.", ex_fr: "J'ai faim.", mn: null },
+      { ko: "엄마", rom: "eomma", fr: "Maman", pos: "n.", ex_ko: "엄마가 요리를 잘 해요.", ex_fr: "Maman cuisine très bien.", mn: "'Eomma' → 'Emma' → ta maman s'appelle Emma !" },
+      { ko: "아빠", rom: "appa", fr: "Papa", pos: "n.", ex_ko: "아빠와 함께 왔어요.", ex_fr: "Je suis venu avec papa.", mn: "'Appa' → presque 'Papa' dans toutes les langues !" },
+      { ko: "오빠", rom: "oppa", fr: "Grand frère (dit par une fille)", pos: "n.", ex_ko: "오빠, 도와줘!", ex_fr: "Grand frère, aide-moi !", mn: "'Oppa' → connu grâce à K-pop & K-dramas. Impossible à oublier !" },
+      { ko: "언니", rom: "eonni", fr: "Grande sœur (dit par une fille)", pos: "n.", ex_ko: "언니가 예뻐요.", ex_fr: "Ma grande sœur est belle.", mn: null },
+      { ko: "친구", rom: "chingu", fr: "Ami(e)", pos: "n.", ex_ko: "친구랑 영화 봤어요.", ex_fr: "J'ai vu un film avec un ami.", mn: "'Chingu' → 'Jean-Guy' est mon ami !" },
+      { ko: "사람", rom: "saram", fr: "Personne / Être humain", pos: "n.", ex_ko: "한국 사람이에요?", ex_fr: "Êtes-vous coréen ?", mn: null },
+      { ko: "남자", rom: "namja", fr: "Homme / Garçon", pos: "n.", ex_ko: "저 남자는 누구예요?", ex_fr: "Qui est cet homme ?", mn: null },
+      { ko: "여자", rom: "yeoja", fr: "Femme / Fille", pos: "n.", ex_ko: "저 여자는 제 동생이에요.", ex_fr: "Cette femme est ma petite sœur.", mn: null },
+      { ko: "선생님", rom: "seonsaengnim", fr: "Professeur", pos: "n.", ex_ko: "선생님이 친절해요.", ex_fr: "Le professeur est gentil.", mn: null },
+      { ko: "학생", rom: "haksaeng", fr: "Étudiant / Élève", pos: "n.", ex_ko: "저는 대학생이에요.", ex_fr: "Je suis étudiant à l'université.", mn: null },
+    ]
+  },
+  {
+    id: "temps",
+    name: "Temps & Calendrier",
+    icon: "📅",
+    words: [
+      { ko: "오늘", rom: "oneul", fr: "Aujourd'hui", pos: "n.", ex_ko: "오늘 날씨가 좋아요.", ex_fr: "Il fait beau aujourd'hui.", mn: "'Oneul' → 'On l'a' — on l'a, c'est aujourd'hui !" },
+      { ko: "내일", rom: "naeil", fr: "Demain", pos: "n.", ex_ko: "내일 만나요!", ex_fr: "On se voit demain !", mn: "'Naeil' → 'Nail' — tu te feras les ongles demain." },
+      { ko: "어제", rom: "eoje", fr: "Hier", pos: "n.", ex_ko: "어제 뭐 했어요?", ex_fr: "Qu'avez-vous fait hier ?", mn: null },
+      { ko: "지금", rom: "jigeum", fr: "Maintenant", pos: "adv.", ex_ko: "지금 바빠요?", ex_fr: "Êtes-vous occupé maintenant ?", mn: "'Jigeum' → 'Ji gum' — mâche ton chewing-gum MAINTENANT." },
+      { ko: "시간", rom: "sigan", fr: "Heure / Temps", pos: "n.", ex_ko: "시간이 없어요.", ex_fr: "Je n'ai pas le temps.", mn: null },
+      { ko: "분", rom: "bun", fr: "Minute", pos: "n.", ex_ko: "10분만 기다려 주세요.", ex_fr: "Attendez juste 10 minutes.", mn: null },
+      { ko: "날씨", rom: "nalsi", fr: "Météo / Temps", pos: "n.", ex_ko: "오늘 날씨가 어때요?", ex_fr: "Quel temps fait-il aujourd'hui ?", mn: null },
+      { ko: "봄", rom: "bom", fr: "Printemps", pos: "n.", ex_ko: "봄에 꽃이 피어요.", ex_fr: "Les fleurs s'épanouissent au printemps.", mn: "'Bom' → une bombe de fleurs en printemps !" },
+      { ko: "여름", rom: "yeoreum", fr: "Été", pos: "n.", ex_ko: "여름에 해수욕장에 가요.", ex_fr: "Je vais à la plage en été.", mn: null },
+      { ko: "아침", rom: "achim", fr: "Matin / Petit-déjeuner", pos: "n.", ex_ko: "아침을 먹었어요.", ex_fr: "J'ai pris mon petit-déjeuner.", mn: "'Achim' → 'A chime' — le carillon du matin !" },
+      { ko: "저녁", rom: "jeonyeok", fr: "Soir / Dîner", pos: "n.", ex_ko: "저녁 같이 먹을까요?", ex_fr: "On dîne ensemble ce soir ?", mn: null },
+      { ko: "주말", rom: "jumal", fr: "Week-end", pos: "n.", ex_ko: "주말에 뭐 해요?", ex_fr: "Que faites-vous le week-end ?", mn: null },
+      { ko: "매일", rom: "maeil", fr: "Chaque jour / Tous les jours", pos: "adv.", ex_ko: "매일 운동해요.", ex_fr: "Je fais du sport tous les jours.", mn: null },
+    ]
+  },
+  {
+    id: "couleurs",
+    name: "Couleurs",
+    icon: "🎨",
+    words: [
+      { ko: "빨간색", rom: "ppalgan saek", fr: "Rouge", pos: "n.", ex_ko: "빨간색 옷을 입었어요.", ex_fr: "J'ai mis des vêtements rouges.", mn: "'Ppalgan' → P.P.A.L. = Pas Pas À Laisser le rouge passer !" },
+      { ko: "파란색", rom: "paran saek", fr: "Bleu", pos: "n.", ex_ko: "하늘이 파란색이에요.", ex_fr: "Le ciel est bleu.", mn: "'Paran' → para-sol BLEU à la plage." },
+      { ko: "노란색", rom: "noran saek", fr: "Jaune", pos: "n.", ex_ko: "바나나는 노란색이에요.", ex_fr: "La banane est jaune.", mn: null },
+      { ko: "초록색", rom: "chorok saek", fr: "Vert", pos: "n.", ex_ko: "나무는 초록색이에요.", ex_fr: "L'arbre est vert.", mn: null },
+      { ko: "하얀색", rom: "hayan saek", fr: "Blanc", pos: "n.", ex_ko: "눈은 하얀색이에요.", ex_fr: "La neige est blanche.", mn: null },
+      { ko: "검은색", rom: "geomеun saek", fr: "Noir", pos: "n.", ex_ko: "고양이가 검은색이에요.", ex_fr: "Le chat est noir.", mn: null },
+    ]
+  },
+  {
+    id: "corps",
+    name: "Corps Humain & Santé",
+    icon: "🏃",
+    words: [
+      { ko: "머리", rom: "meori", fr: "Tête / Cheveux", pos: "n.", ex_ko: "머리가 아파요.", ex_fr: "J'ai mal à la tête.", mn: "'Meori' → 'Memory' — la tête c'est pour la mémoire !" },
+      { ko: "눈", rom: "nun", fr: "Œil / Neige", pos: "n.", ex_ko: "눈이 커요.", ex_fr: "Vous avez de grands yeux.", mn: "'Nun' → 'Noon' — à midi, les yeux (noon) voient clairement." },
+      { ko: "입", rom: "ip", fr: "Bouche", pos: "n.", ex_ko: "입이 작아요.", ex_fr: "J'ai une petite bouche.", mn: "'Ip' → pense à 'lip' (lèvre) en anglais — même idée !" },
+      { ko: "손", rom: "son", fr: "Main", pos: "n.", ex_ko: "손을 씻어요.", ex_fr: "Je me lave les mains.", mn: "'Son' → 'Son' comme dans la chanson — tu joues de la musique avec tes mains !" },
+      { ko: "아파요", rom: "apayo", fr: "J'ai mal / Ça fait mal", pos: "expr.", ex_ko: "배가 아파요.", ex_fr: "J'ai mal au ventre.", mn: "'Apa' → 'Ah!' + pain → aïe, ça fait AH, ça fait mal !" },
+      { ko: "병원", rom: "byeongwon", fr: "Hôpital", pos: "n.", ex_ko: "병원에 가야 해요.", ex_fr: "Il faut aller à l'hôpital.", mn: null },
+      { ko: "약", rom: "yak", fr: "Médicament", pos: "n.", ex_ko: "약을 먹었어요?", ex_fr: "Avez-vous pris votre médicament ?", mn: "'Yak' → 'Yack' — avaler un médicament, c'est yak !" },
+    ]
+  },
+  {
+    id: "verbes",
+    name: "Verbes Essentiels",
+    icon: "⚡",
+    words: [
+      { ko: "가다", rom: "gada", fr: "Aller", pos: "v.", ex_ko: "학교에 가요.", ex_fr: "Je vais à l'école.", mn: "'Ga' → 'Go' en anglais. Ga = aller. Simple !" },
+      { ko: "오다", rom: "oda", fr: "Venir", pos: "v.", ex_ko: "내일 올게요.", ex_fr: "Je viendrai demain.", mn: "'Oda' → 'Oda' comme 'voilà il vient' !" },
+      { ko: "먹다", rom: "meokda", fr: "Manger", pos: "v.", ex_ko: "뭐 먹을 거예요?", ex_fr: "Que vas-tu manger ?", mn: "'Meok' → 'Mock' — un mock-up de repas, tu manges !" },
+      { ko: "마시다", rom: "masida", fr: "Boire", pos: "v.", ex_ko: "물을 마셔요.", ex_fr: "Je bois de l'eau.", mn: "'Masi' → 'Massez' votre gorge, puis buvez." },
+      { ko: "보다", rom: "boda", fr: "Voir / Regarder", pos: "v.", ex_ko: "영화를 봐요.", ex_fr: "Je regarde un film.", mn: null },
+      { ko: "듣다", rom: "deutda", fr: "Écouter / Entendre", pos: "v.", ex_ko: "음악을 들어요.", ex_fr: "J'écoute de la musique.", mn: null },
+      { ko: "말하다", rom: "malhada", fr: "Parler / Dire", pos: "v.", ex_ko: "한국어로 말해요.", ex_fr: "Je parle en coréen.", mn: null },
+      { ko: "이해하다", rom: "ihaehada", fr: "Comprendre", pos: "v.", ex_ko: "이해했어요?", ex_fr: "Vous avez compris ?", mn: null },
+      { ko: "주다", rom: "juda", fr: "Donner", pos: "v.", ex_ko: "저한테 주세요.", ex_fr: "Donnez-le moi.", mn: null },
+      { ko: "받다", rom: "batda", fr: "Recevoir", pos: "v.", ex_ko: "선물을 받았어요.", ex_fr: "J'ai reçu un cadeau.", mn: null },
+      { ko: "사다", rom: "sada", fr: "Acheter", pos: "v.", ex_ko: "옷을 샀어요.", ex_fr: "J'ai acheté des vêtements.", mn: "'Sada' → 'sale' — tu achètes en soldes !" },
+      { ko: "자다", rom: "jada", fr: "Dormir", pos: "v.", ex_ko: "일찍 자야 해요.", ex_fr: "Il faut dormir tôt.", mn: "'Ja' → 'Zzz' — ja, je dors en faisant 'ja ja ja' !" },
+      { ko: "일하다", rom: "ilhada", fr: "Travailler", pos: "v.", ex_ko: "매일 일해요.", ex_fr: "Je travaille tous les jours.", mn: null },
+      { ko: "공부하다", rom: "gongbuhada", fr: "Étudier", pos: "v.", ex_ko: "한국어를 공부해요.", ex_fr: "J'étudie le coréen.", mn: null },
+      { ko: "좋아하다", rom: "joahada", fr: "Aimer / Apprécier", pos: "v.", ex_ko: "김치를 좋아해요?", ex_fr: "Aimez-vous le kimchi ?", mn: null },
+    ]
+  },
+  {
+    id: "adjectifs",
+    name: "Adjectifs Courants",
+    icon: "✨",
+    words: [
+      { ko: "좋다", rom: "jota", fr: "Bien / Bon", pos: "adj.", ex_ko: "날씨가 좋아요.", ex_fr: "Il fait beau.", mn: "'Jota' → 'Yo ta' — Yo, c'est bon !" },
+      { ko: "크다", rom: "keuda", fr: "Grand / Gros", pos: "adj.", ex_ko: "이 가방이 너무 커요.", ex_fr: "Ce sac est trop grand.", mn: null },
+      { ko: "작다", rom: "jakda", fr: "Petit", pos: "adj.", ex_ko: "이 신발이 너무 작아요.", ex_fr: "Ces chaussures sont trop petites.", mn: null },
+      { ko: "빠르다", rom: "ppareuda", fr: "Rapide", pos: "adj.", ex_ko: "지하철이 빨라요.", ex_fr: "Le métro est rapide.", mn: "'Ppar' → 'Fast' — ppareuda, comme un F1 qui part !" },
+      { ko: "느리다", rom: "neurida", fr: "Lent", pos: "adj.", ex_ko: "이 버스는 너무 느려요.", ex_fr: "Ce bus est très lent.", mn: null },
+      { ko: "예쁘다", rom: "yeppeuda", fr: "Joli / Beau", pos: "adj.", ex_ko: "꽃이 예뻐요.", ex_fr: "Les fleurs sont belles.", mn: "'Yeppeu' → 'Yep!' — Yep, c'est beau !" },
+      { ko: "맛없어요", rom: "maseopseoyo", fr: "C'est mauvais (goût)", pos: "adj.", ex_ko: "이 음식은 맛없어요.", ex_fr: "Ce plat est mauvais.", mn: null },
+      { ko: "비싸다", rom: "bissada", fr: "Cher / Coûteux", pos: "adj.", ex_ko: "이 옷이 너무 비싸요.", ex_fr: "Ces vêtements sont trop chers.", mn: "'Bissa' → 'Bis(s)a' — bis, tu redemandes le prix car c'est trop cher !" },
+      { ko: "싸다", rom: "ssada", fr: "Pas cher / Bon marché", pos: "adj.", ex_ko: "시장에서 싸게 샀어요.", ex_fr: "J'ai acheté ça à bon marché au marché.", mn: null },
+      { ko: "피곤해요", rom: "pigonhaeyo", fr: "Je suis fatigué", pos: "adj.", ex_ko: "일을 많이 해서 피곤해요.", ex_fr: "Je suis fatigué d'avoir beaucoup travaillé.", mn: null },
+    ]
+  },
+  {
+    id: "transports",
+    name: "Transports",
+    icon: "🚇",
+    words: [
+      { ko: "버스", rom: "beoseu", fr: "Bus", pos: "n.", ex_ko: "버스를 타세요.", ex_fr: "Prenez le bus.", mn: "'Beoseu' = Bus ! Prononciation quasi identique !" },
+      { ko: "택시", rom: "taeksi", fr: "Taxi", pos: "n.", ex_ko: "택시 타자.", ex_fr: "Prenons un taxi.", mn: "'Taeksi' = Taxi. Encore un mot transparent !" },
+      { ko: "기차", rom: "gicha", fr: "Train", pos: "n.", ex_ko: "기차로 부산에 가요.", ex_fr: "Je vais à Busan en train.", mn: null },
+      { ko: "비행기", rom: "bihaenggi", fr: "Avion", pos: "n.", ex_ko: "비행기 표를 샀어요.", ex_fr: "J'ai acheté un billet d'avion.", mn: null },
+      { ko: "역", rom: "yeok", fr: "Gare / Station", pos: "n.", ex_ko: "서울역이 어디예요?", ex_fr: "Où est la gare de Séoul ?", mn: null },
+      { ko: "표", rom: "pyo", fr: "Billet / Ticket", pos: "n.", ex_ko: "표 한 장 주세요.", ex_fr: "Un billet, s'il vous plaît.", mn: null },
+      { ko: "얼마예요", rom: "eolmayeyo", fr: "C'est combien ?", pos: "expr.", ex_ko: "이 표 얼마예요?", ex_fr: "C'est combien ce billet ?", mn: null },
+    ]
+  },
+  {
+    id: "shopping",
+    name: "Shopping & Argent",
+    icon: "🛍️",
+    words: [
+      { ko: "돈", rom: "don", fr: "Argent", pos: "n.", ex_ko: "돈이 필요해요.", ex_fr: "J'ai besoin d'argent.", mn: "'Don' → 'Don' comme donation — tu donnes de l'argent !" },
+      { ko: "원", rom: "won", fr: "Won (monnaie coréenne)", pos: "n.", ex_ko: "천 원이에요.", ex_fr: "C'est mille wons.", mn: "'Won' → tu gagnes (won = past of win) de l'argent !" },
+      { ko: "가게", rom: "gage", fr: "Magasin / Boutique", pos: "n.", ex_ko: "근처에 편의점이 있어요?", ex_fr: "Y a-t-il un magasin près d'ici ?", mn: null },
+      { ko: "주세요", rom: "juseyo", fr: "S'il vous plaît / Donnez-moi", pos: "expr.", ex_ko: "이거 주세요.", ex_fr: "Donnez-moi ça.", mn: "'Juseyo' → 'Choo-sey-yo' — commande ton repas !" },
+      { ko: "이거", rom: "igeo", fr: "Ça / Ceci", pos: "pron.", ex_ko: "이거 뭐예요?", ex_fr: "C'est quoi ça ?", mn: null },
+      { ko: "저거", rom: "jeogeo", fr: "Ça là-bas / Cela", pos: "pron.", ex_ko: "저거 주세요.", ex_fr: "Donnez-moi ça (là-bas).", mn: null },
+      { ko: "카드", rom: "kadeu", fr: "Carte (bancaire)", pos: "n.", ex_ko: "카드로 계산해요.", ex_fr: "Je paye par carte.", mn: "'Kadeu' = Card. Transparent !" },
+    ]
+  },
+  {
+    id: "émotions",
+    name: "Émotions & État",
+    icon: "💭",
+    words: [
+      { ko: "행복해요", rom: "haengbokaeyo", fr: "Je suis heureux", pos: "adj.", ex_ko: "오늘 정말 행복해요.", ex_fr: "Je suis vraiment heureux aujourd'hui.", mn: "'Haengbok' → 'Happy back' — heureux de revenir !" },
+      { ko: "슬퍼요", rom: "seulpeoyo", fr: "Je suis triste", pos: "adj.", ex_ko: "왜 슬퍼요?", ex_fr: "Pourquoi êtes-vous triste ?", mn: null },
+      { ko: "화가 나요", rom: "hwaga nayo", fr: "Je suis en colère", pos: "expr.", ex_ko: "왜 화가 났어요?", ex_fr: "Pourquoi êtes-vous en colère ?", mn: null },
+      { ko: "무서워요", rom: "museoweoyo", fr: "J'ai peur / C'est effrayant", pos: "adj.", ex_ko: "혼자 있으면 무서워요.", ex_fr: "J'ai peur quand je suis seul.", mn: null },
+      { ko: "좋아요", rom: "joayo", fr: "J'aime ça / C'est bien", pos: "expr.", ex_ko: "이 노래 좋아요!", ex_fr: "J'aime cette chanson !", mn: null },
+      { ko: "싫어요", rom: "sireoyo", fr: "Je n'aime pas ça", pos: "expr.", ex_ko: "거짓말 싫어요.", ex_fr: "Je n'aime pas les mensonges.", mn: null },
+    ]
+  },
+  {
+    id: "nature",
+    name: "Nature & Environnement",
+    icon: "🌿",
+    words: [
+      { ko: "바다", rom: "bada", fr: "Mer / Océan", pos: "n.", ex_ko: "바다에 가고 싶어요.", ex_fr: "Je veux aller à la mer.", mn: "'Bada' → 'Bathe-ah' — tu te baignes (bathe) dans la mer !" },
+      { ko: "산", rom: "san", fr: "Montagne", pos: "n.", ex_ko: "산에 오르고 싶어요.", ex_fr: "Je veux monter la montagne.", mn: "'San' → 'San' comme 'Santa' dans les Alpes !" },
+      { ko: "강", rom: "gang", fr: "Rivière / Fleuve", pos: "n.", ex_ko: "한강에서 자전거 탔어요.", ex_fr: "J'ai fait du vélo le long du Han-gang.", mn: null },
+      { ko: "하늘", rom: "haneul", fr: "Ciel", pos: "n.", ex_ko: "하늘이 정말 파래요.", ex_fr: "Le ciel est vraiment bleu.", mn: "'Haneul' → pense au prénom 'Haneul', très coréen, qui veut dire 'ciel'." },
+      { ko: "꽃", rom: "kkot", fr: "Fleur", pos: "n.", ex_ko: "봄에 꽃이 많이 펴요.", ex_fr: "Beaucoup de fleurs s'épanouissent au printemps.", mn: null },
+      { ko: "비", rom: "bi", fr: "Pluie", pos: "n.", ex_ko: "비가 와요.", ex_fr: "Il pleut.", mn: null },
+    ]
+  },
+  {
+    id: "questions",
+    name: "Mots Interrogatifs & Essentiels",
+    icon: "❓",
+    words: [
+      { ko: "뭐", rom: "mwo", fr: "Quoi / Que (informel)", pos: "interr.", ex_ko: "이게 뭐예요?", ex_fr: "C'est quoi ça ?", mn: null },
+      { ko: "무엇", rom: "mueot", fr: "Quoi / Que (formel)", pos: "interr.", ex_ko: "무엇을 원하세요?", ex_fr: "Que voulez-vous ?", mn: null },
+      { ko: "언제", rom: "eonje", fr: "Quand", pos: "interr.", ex_ko: "언제 왔어요?", ex_fr: "Quand êtes-vous arrivé ?", mn: null },
+      { ko: "왜", rom: "wae", fr: "Pourquoi", pos: "interr.", ex_ko: "왜 이렇게 늦었어요?", ex_fr: "Pourquoi êtes-vous si en retard ?", mn: "'Wae' → 'Why' en anglais, même sonorité presque !" },
+      { ko: "어떻게", rom: "eotteoke", fr: "Comment", pos: "interr.", ex_ko: "이걸 어떻게 해요?", ex_fr: "Comment fait-on ça ?", mn: null },
+      { ko: "누가", rom: "nuga", fr: "Qui (sujet)", pos: "interr.", ex_ko: "누가 했어요?", ex_fr: "Qui l'a fait ?", mn: null },
+      { ko: "얼마나", rom: "eolmana", fr: "Combien (quantité/durée)", pos: "interr.", ex_ko: "얼마나 걸려요?", ex_fr: "Combien de temps ça prend ?", mn: null },
+      { ko: "정말", rom: "jeongmal", fr: "Vraiment / Vraiment ?", pos: "adv.", ex_ko: "정말이요?!", ex_fr: "Vraiment ?!", mn: null },
+      { ko: "그래요", rom: "geuraeyo", fr: "C'est ça / Je vois", pos: "expr.", ex_ko: "그래요? 몰랐어요.", ex_fr: "Ah bon ? Je ne savais pas.", mn: null },
+      { ko: "알아요", rom: "arayo", fr: "Je sais / Je comprends", pos: "v.", ex_ko: "알아요, 걱정하지 마세요.", ex_fr: "Je sais, ne vous inquiétez pas.", mn: null },
+      { ko: "모르다", rom: "moreuda", fr: "Ne pas savoir", pos: "v.", ex_ko: "그건 모르겠어요.", ex_fr: "Je ne sais pas ça.", mn: null },
+      { ko: "도와주세요", rom: "dowajuseyo", fr: "Aidez-moi / Au secours", pos: "expr.", ex_ko: "길을 잃었어요, 도와주세요!", ex_fr: "Je suis perdu, aidez-moi !", mn: null },
+    ]
+  }
+];
+
+let learnedWords = new Set(JSON.parse(localStorage.getItem('korean-learned') || '[]'));
+let currentFilter = 'all';
+let currentView = 'grid';
+let searchQuery = '';
+
+function totalWords() {
+  return CATEGORIES.reduce((s, c) => s + c.words.length, 0);
+}
+
+function updateProgress() {
+  const total = totalWords();
+  const learned = learnedWords.size;
+  document.getElementById('learned-count').textContent = learned;
+  document.getElementById('progress-fill').style.width = (learned / total * 100) + '%';
+  document.getElementById('progress-label').textContent = `${learned} / ${total}`;
+}
+
+function saveLearn() {
+  try { localStorage.setItem('korean-learned', JSON.stringify([...learnedWords])); } catch(e) {}
+}
+
+function toggleLearn(id, btn) {
+  const card = btn.closest('.word-card');
+  if (learnedWords.has(id)) {
+    learnedWords.delete(id);
+    card.classList.remove('learned');
+    btn.textContent = '✓ Marquer appris';
+  } else {
+    learnedWords.add(id);
+    card.classList.add('learned');
+    btn.textContent = '✓ Appris !';
+  }
+  saveLearn();
+  updateProgress();
+}
+
+function toggleExpand(card) {
+  card.classList.toggle('expanded');
+  const btn = card.querySelector('.btn-expand');
+  btn.textContent = card.classList.contains('expanded') ? '▲ Cacher astuce' : '💡 Astuce mnémo';
+}
+
+function buildFilters() {
+  const wrap = document.getElementById('filters');
+  CATEGORIES.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn';
+    btn.dataset.filter = cat.id;
+    btn.textContent = `${cat.icon} ${cat.name.split(' ')[0]}`;
+    btn.onclick = () => setFilter(cat.id, btn);
+    wrap.appendChild(btn);
+  });
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderWords();
+}
+
+function buildId(catId, idx) { return `${catId}-${idx}`; }
+
+function renderWords() {
+  const main = document.getElementById('main-content');
+  main.innerHTML = '';
+  let anyVisible = false;
+
+  CATEGORIES.forEach(cat => {
+    if (currentFilter !== 'all' && currentFilter !== cat.id) return;
+
+    const filtered = cat.words.filter((w, i) => {
+      if (!searchQuery) return true;
+      const q = searchQuery.toLowerCase();
+      return w.ko.includes(q) || w.rom.toLowerCase().includes(q) || w.fr.toLowerCase().includes(q);
+    });
+
+    if (filtered.length === 0) return;
+    anyVisible = true;
+
+    const section = document.createElement('section');
+    section.className = 'category-section';
+    section.dataset.cat = cat.id;
+
+    section.innerHTML = `
+      <div class="category-header">
+        <span class="category-icon">${cat.icon}</span>
+        <h2 class="category-title">${cat.name}</h2>
+        <span class="category-count">${filtered.length} mots</span>
+      </div>
+      <div class="words-grid ${currentView === 'list' ? 'list-view' : ''}" id="grid-${cat.id}"></div>
+    `;
+
+    main.appendChild(section);
+    const grid = section.querySelector(`#grid-${cat.id}`);
+
+    filtered.forEach((w, i) => {
+      const origIdx = cat.words.indexOf(w);
+      const id = buildId(cat.id, origIdx);
+      const isLearned = learnedWords.has(id);
+      const hasMn = w.mn && w.mn.length > 0;
+
+      const card = document.createElement('div');
+      card.className = `word-card${isLearned ? ' learned' : ''}`;
+      card.innerHTML = `
+        <div class="card-top">
+          <div>
+            <div class="korean">${w.ko}</div>
+            <div class="romanization">${w.rom}</div>
+          </div>
+          <span class="pos-tag">${w.pos}</span>
+        </div>
+        <div class="french">${w.fr}</div>
+        <div class="example">
+          <div class="ko">${w.ex_ko}</div>
+          <div class="fr">${w.ex_fr}</div>
+        </div>
+        ${hasMn ? `<div class="mnemonic">🧠 ${w.mn}</div>` : ''}
+        <div class="card-actions">
+          <button class="btn-learn" onclick="toggleLearn('${id}', this)">${isLearned ? '✓ Appris !' : '✓ Marquer appris'}</button>
+          ${hasMn ? `<button class="btn-expand" onclick="toggleExpand(this.closest('.word-card'))">💡 Astuce mnémo</button>` : ''}
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  });
+
+  if (!anyVisible) {
+    main.innerHTML = '<div class="no-results">Aucun résultat trouvé 🤷</div>';
+  }
+}
+
+function initQuizMode() {
+  const allWords = CATEGORIES.flatMap(cat => cat.words.map((w, i) => ({...w, catId: cat.id, idx: i})));
+  const shuffled = allWords.sort(() => Math.random() - 0.5);
+  let current = 0;
+  let score = 0;
+  let revealed = false;
+
+  const overlay = document.createElement('div');
+  overlay.style.cssText = `position:fixed;inset:0;background:#0a0a0f;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;font-family:'DM Mono',monospace;`;
+
+  function render() {
+    const w = shuffled[current];
+    overlay.innerHTML = `
+      <div style="position:absolute;top:1rem;right:1rem;">
+        <button onclick="document.body.removeChild(document.getElementById('quiz-overlay'))" style="background:none;border:1px solid #3a3a5e;color:#7a7a9a;padding:0.5rem 1rem;cursor:pointer;border-radius:4px;font-family:'DM Mono',monospace;">✕ Quitter</button>
+      </div>
+      <div style="color:#7a7a9a;font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:1.5rem;">${current + 1} / ${shuffled.length} — Score: ${score}</div>
+      <div style="font-family:'Noto Sans KR',sans-serif;font-size:4rem;font-weight:700;margin-bottom:1rem;">${w.ko}</div>
+      <div style="color:#ffd93d;font-size:0.9rem;letter-spacing:1px;margin-bottom:2rem;">${w.rom}</div>
+      ${revealed ? `
+        <div style="font-size:1.4rem;color:#f0f0f8;margin-bottom:0.5rem;">${w.fr}</div>
+        <div style="color:#4d96ff;font-size:0.85rem;margin-bottom:0.5rem;">${w.ex_ko}</div>
+        <div style="color:#7a7a9a;font-style:italic;font-size:0.8rem;margin-bottom:1.5rem;">${w.ex_fr}</div>
+        ${w.mn ? `<div style="background:rgba(255,217,61,0.08);border-left:2px solid #ffd93d;padding:0.6rem 1rem;border-radius:0 4px 4px 0;color:#e0c84a;font-size:0.8rem;max-width:500px;margin-bottom:1.5rem;">🧠 ${w.mn}</div>` : ''}
+        <div style="display:flex;gap:1rem;">
+          <button onclick="nextCard(false)" style="padding:0.7rem 1.5rem;border:1px solid #ff6b6b;background:none;color:#ff6b6b;cursor:pointer;border-radius:4px;font-family:'DM Mono',monospace;font-size:0.8rem;">✗ Pas su</button>
+          <button onclick="nextCard(true)" style="padding:0.7rem 1.5rem;border:1px solid #6bcb77;background:#6bcb77;color:#000;cursor:pointer;border-radius:4px;font-family:'DM Mono',monospace;font-size:0.8rem;">✓ Su !</button>
+        </div>
+      ` : `
+        <button onclick="revealCard()" style="padding:0.8rem 2rem;background:var(--accent4,#4d96ff);border:none;color:#fff;cursor:pointer;border-radius:4px;font-family:'DM Mono',monospace;font-size:0.85rem;letter-spacing:1px;">Voir la réponse</button>
+      `}
+    `;
+  }
+
+  window.revealCard = () => { revealed = true; render(); };
+  window.nextCard = (correct) => {
+    if (correct) score++;
+    current++;
+    revealed = false;
+    if (current >= shuffled.length) {
+      overlay.innerHTML = `
+        <div style="text-align:center;">
+          <div style="font-size:3rem;margin-bottom:1rem;">🎉</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:2rem;margin-bottom:0.5rem;">Quiz terminé !</div>
+          <div style="color:#ffd93d;font-size:1.5rem;margin-bottom:2rem;">${score} / ${shuffled.length} corrects</div>
+          <button onclick="document.body.removeChild(document.getElementById('quiz-overlay'))" style="padding:0.8rem 2rem;background:#ff6b6b;border:none;color:#fff;cursor:pointer;border-radius:4px;font-family:'DM Mono',monospace;">Retour</button>
+        </div>
+      `;
+      return;
+    }
+    render();
+  };
+
+  overlay.id = 'quiz-overlay';
+  render();
+  document.body.appendChild(overlay);
+}
+
+// Init
+buildFilters();
+renderWords();
+updateProgress();
+document.getElementById('total-count').textContent = totalWords();
+
+document.getElementById('search').addEventListener('input', e => {
+  searchQuery = e.target.value.trim();
+  renderWords();
+});
+
+document.getElementById('grid-btn').addEventListener('click', function() {
+  currentView = 'grid';
+  this.classList.add('active');
+  document.getElementById('list-btn').classList.remove('active');
+  renderWords();
+});
+document.getElementById('list-btn').addEventListener('click', function() {
+  currentView = 'list';
+  this.classList.add('active');
+  document.getElementById('grid-btn').classList.remove('active');
+  renderWords();
+});
+document.getElementById('quiz-btn').addEventListener('click', initQuizMode);
+
+// ── PWA: Service Worker ──────────────────────────────
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js')
+      .then(reg => console.log('SW registered:', reg.scope))
+      .catch(err => console.log('SW error:', err));
+  });
+}
+
+// ── PWA: Install prompt banner ───────────────────────
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const banner = document.createElement('div');
+  banner.id = 'install-banner';
+  banner.style.cssText = 'position:fixed;bottom:60px;left:50%;transform:translateX(-50%);background:#1a1a26;border:1px solid #ff6b6b;border-radius:8px;padding:0.8rem 1.2rem;display:flex;align-items:center;gap:1rem;z-index:9000;font-family:DM Mono,monospace;font-size:0.8rem;color:#f0f0f8;box-shadow:0 8px 30px rgba(0,0,0,.6);';
+  banner.innerHTML = '<span>📱 Installer l appli sur votre écran d accueil</span><button id="install-yes" style="background:#ff6b6b;border:none;color:#fff;padding:0.4rem 0.9rem;border-radius:4px;cursor:pointer;font-size:0.75rem;">Installer</button><button id="install-no" style="background:none;border:1px solid #3a3a5e;color:#7a7a9a;padding:0.4rem 0.7rem;border-radius:4px;cursor:pointer;font-size:0.75rem;">✕</button>';
+  document.body.appendChild(banner);
+  document.getElementById('install-yes').addEventListener('click', async () => {
+    banner.remove(); deferredPrompt.prompt();
+    await deferredPrompt.userChoice; deferredPrompt = null;
+  });
+  document.getElementById('install-no').addEventListener('click', () => banner.remove());
+});
+
+if (new URLSearchParams(location.search).get('quiz') === '1') {
+  setTimeout(initQuizMode, 500);
+}
+</script>
+</body>
+</html>
